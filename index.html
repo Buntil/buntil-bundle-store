@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buntil Bundle Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: kedai bundle lama yang yakin, mesra, terus ke barang
+   IDEA: tag harga kadbod & label kain tentera di rak bundle
+   PICTURE: rak gantung dengan jaket, denim, beg kulit — dilukis SVG
+   COLOUR and TYPE: hijau army, khaki, merah tag; Anton + Work Sans
+   LAYOUT: bar pengumuman, header + menu kategori, hero rak, saiz, kategori, grid produk, bakul WhatsApp, footer */
+:root{color-scheme:light dark;
+--bg:light-dark(#ebe6d6,#151a12);--card:light-dark(#f7f4ea,#1f261b);--ink:light-dark(#1d2219,#ece7d6);
+--mut:light-dark(#5d6152,#a9ab98);--army:light-dark(#2f3b27,#2f3b27);--khaki:#d8cfb2;--tag:#c4312a;--leather:#9a5a2b;--line:light-dark(#d2cab2,#333d2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,.brand{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;letter-spacing:.01em;text-wrap:balance}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.ann{background:var(--tag);color:#fff;text-align:center;font-size:14px;font-weight:500;padding:8px 16px}
+header{background:var(--army);color:#f1ecda;position:sticky;top:0;z-index:5;box-shadow:0 2px 0 #0003}
+.top{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);max-width:1240px;margin:0 auto}
+.brand{font-size:30px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand small{font:500 13px "Work Sans",sans-serif;color:var(--khaki);display:block}
+.top .sp{flex:1}
+.search{display:flex;background:#ffffff14;border-radius:999px;padding:0 14px;align-items:center;max-width:260px;width:100%}
+.search input{border:0;background:none;color:inherit;font:16px "Work Sans";padding:10px 4px;width:100%;outline:none}
+.search:focus-within{outline:2px solid var(--khaki)}
+.bagbtn{background:var(--khaki);color:#1d2219;border:0;border-radius:999px;font:700 15px "Work Sans";padding:10px 16px;min-height:44px;cursor:pointer;white-space:nowrap}
+nav{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px) 10px;max-width:1240px;margin:0 auto;scrollbar-width:none}
+nav button{flex:none;background:none;border:0;color:#e7e1cc;font:500 15px "Work Sans";padding:8px 12px;border-radius:6px;cursor:pointer;min-height:40px}
+nav button[aria-pressed=true],nav button:hover{background:#ffffff1f;color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--tag);outline-offset:2px}
+.hero{background:var(--army);color:#f1ecda;padding-top:clamp(20px,3vw,40px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(40px,6.4vw,76px);margin:0 0 14px}
+.hero p{color:#d9d3bd;max-width:46ch;margin:0 0 22px;font-size:17px}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--tag);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:6px;min-height:48px}
+.cta.alt{background:none;border:2px solid var(--khaki);color:var(--khaki);margin-left:8px}
+.hero .txt{padding-bottom:clamp(28px,4vw,56px)}
+.rack{width:100%;height:auto;display:block}
+.sizes{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sizes span{font-weight:700;margin-right:6px}
+.chip{border:2px solid var(--ink);background:none;color:var(--ink);font:700 15px "Work Sans";min-width:56px;min-height:44px;border-radius:6px;cursor:pointer;padding:0 14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:22px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer;text-align:left;color:var(--ink);font:inherit;display:flex;align-items:center;gap:12px;min-height:76px}
+.cat svg{width:46px;height:46px;flex:none}
+.cat b{display:block;font-size:16px}.cat small{color:var(--mut);font-size:13px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.head h2{font-size:clamp(32px,4vw,44px);margin:0}
+.note{color:var(--mut);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.ph{aspect-ratio:1/1;display:grid;place-items:center;position:relative;background:linear-gradient(160deg,#d9d0b1,#bfb38e)}
+.ph img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.ph svg{width:62%;height:62%}
+.tg{position:absolute;top:10px;left:10px;background:var(--tag);color:#fff;font-size:13px;font-weight:700;padding:3px 9px;border-radius:4px}
+.tg.sold{background:#1d2219}
+.pb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.pb h3{font:600 16px/1.3 "Work Sans",sans-serif;margin:0}
+.meta{color:var(--mut);font-size:13px}
+.price{font-weight:700;font-size:18px;white-space:nowrap;margin-top:auto;padding-top:6px}
+.pa{display:flex;gap:8px;margin-top:8px}
+.pa button,.pa a{flex:1;min-height:44px;border-radius:6px;font:700 14px "Work Sans";cursor:pointer;display:grid;place-items:center;text-decoration:none}
+.add{background:none;border:2px solid var(--ink);color:var(--ink)}
+.add[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.wa{background:#1f8a4c;color:#fff;border:0}
+.p.out{opacity:.6}.p.out .pa{visibility:hidden}
+.empty{padding:40px;text-align:center;color:var(--mut);border:2px dashed var(--line);border-radius:10px}
+.about{background:var(--card);border-block:1px solid var(--line)}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.about h2{font-size:clamp(32px,4vw,44px);margin:0 0 12px}
+.about p{max-width:62ch;margin:0 0 12px}
+.how{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.how li{display:flex;gap:14px;align-items:flex-start;background:var(--bg);border-radius:10px;padding:14px}
+.how b{font-family:Anton,sans-serif;font-size:26px;color:var(--tag);line-height:1;font-weight:400}
+footer{background:#1d2219;color:#d9d3bd}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+footer h3{font-size:22px;color:#fff;margin:0 0 8px}
+footer p{margin:4px 0;font-size:15px;overflow-wrap:anywhere}
+.copy{border-top:1px solid #ffffff22;margin-top:24px;padding-top:14px;font-size:13px;color:#a9ab98}
+.drawer{position:fixed;inset:0;background:#0008;display:none;z-index:20;justify-content:flex-end}
+.drawer.on{display:flex}
+.dp{background:var(--bg);width:min(420px,100%);height:100%;padding:20px;display:flex;flex-direction:column;gap:12px;overflow:auto}
+.dp h2{margin:0;font-size:32px}
+.bi{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:10px 0}
+.bi button{background:none;border:0;color:var(--tag);cursor:pointer;font:600 14px "Work Sans";min-height:44px}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px}
+.x{align-self:flex-end;background:none;border:2px solid var(--ink);color:var(--ink);border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer;font:600 14px "Work Sans"}
+@media(max-width:760px){.hgrid,.ab{grid-template-columns:1fr}.hero .txt{padding-bottom:0}.search{display:none}.brand small{display:none}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pa{flex-direction:column}.cta.alt{margin:10px 0 0}}
+@media(prefers-reduced-motion:no-preference){.p{transition:transform .2s}.p:hover{transform:translateY(-3px)}}
+.meta.uk{display:block;font-size:13px;opacity:.85}
+.pa{flex-wrap:wrap}.pa .cr{background:#d2232a;color:#fff;border-color:#d2232a;flex-basis:100%}
+</style>
+</head>
+<body>
+<div class="ann">Vintage &amp; preloved sejak lewat 1980-an · DM / WhatsApp untuk membeli · <a href="https://www.carousell.com.my/u/shammansor" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">Kedai kami di Carousell</a></div>
+<header>
+  <div class="top">
+    <a class="brand" href="#top">BUNTIL BUNDLE<small>Timeless Threads, Heritage Style</small></a>
+    <span class="sp"></span>
+    <label class="search" aria-label="Cari barang"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Cari jaket, Levi's, beg…"></label>
+    <button class="bagbtn" id="bagBtn">Bakul (<span id="bc">0</span>)</button>
+  </div>
+  <nav id="nav" aria-label="Kategori"></nav>
+</header>
+
+<section class="hero band" id="top">
+  <div class="wrap hgrid">
+    <div class="txt">
+      <h1>Vintage &amp; preloved untuk senarai grail anda</h1>
+      <p>Beg kulit, kasut, jaket, denim, aksesori dan barang koleksi jarang dari Shah Alam — dengan harga berpatutan. Pilih barang, tekan WhatsApp, kami uruskan selebihnya.</p>
+      <a class="cta" href="#shop">Lihat stok</a><a class="cta alt" target="_blank" rel="noopener" href="https://wa.me/60123869505">WhatsApp kami</a><a class="cta alt" target="_blank" rel="noopener" href="https://www.carousell.com.my/u/shammansor">Carousell kami</a>
+    </div>
+    <svg class="rack" viewBox="0 0 600 380" role="img" aria-label="Rak bundle dengan jaket, denim dan beg kulit">
+      <defs><linearGradient id="sh" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>
+      <rect x="0" y="352" width="600" height="28" fill="#232c1e"/>
+      <rect x="40" y="40" width="520" height="8" rx="4" fill="#c9c0a2"/><rect x="56" y="48" width="8" height="304" fill="#c9c0a2"/><rect x="536" y="48" width="8" height="304" fill="#c9c0a2"/>
+      <g id="hg"><path d="M0 0v14M-10 22 0 14l10 8" stroke="#c9c0a2" stroke-width="3" fill="none"/></g>
+      <use href="#hg" x="130" y="40"/><use href="#hg" x="250" y="40"/><use href="#hg" x="370" y="40"/><use href="#hg" x="470" y="40"/>
+      <path d="M90 66h80l22 30-12 10v176H88V106l-12-10z" fill="#7a5530"/><path d="M130 66v216" stroke="#5c3f22" stroke-width="3"/><path d="M90 66h80l22 30-12 10v176H88V106l-12-10z" fill="url(#sh)"/>
+      <path d="M208 66h84l18 24-8 8v190H198V98l-8-8z" fill="#3c5a8a"/><path d="M250 66v222" stroke="#2c4470" stroke-width="3" stroke-dasharray="4 4"/><rect x="214" y="120" width="24" height="20" fill="#2c4470"/><rect x="262" y="120" width="24" height="20" fill="#2c4470"/><path d="M208 66h84l18 24-8 8v190H198V98l-8-8z" fill="url(#sh)"/>
+      <path d="M330 66h80l20 26-10 8v176H320V100l-10-8z" fill="#c4312a"/><rect x="352" y="96" width="36" height="8" fill="#f1ecda"/><path d="M330 66h80l20 26-10 8v176H320V100l-10-8z" fill="url(#sh)"/>
+      <path d="M448 66h44l6 80-8 152h-26l-4-120-4 120h-26l-6-152z" fill="#2a3f63"/><path d="M448 66h44l6 80-8 152h-26l-4-120-4 120h-26l-6-152z" fill="url(#sh)"/>
+      <path d="M120 300q40-40 80 0" stroke="#5c3f22" stroke-width="6" fill="none"/><rect x="100" y="300" width="120" height="52" rx="8" fill="#9a5a2b"/><rect x="100" y="300" width="120" height="52" rx="8" fill="url(#sh)"/><rect x="152" y="314" width="16" height="10" fill="#d8cfb2"/>
+      <path d="M380 352c0-20 10-30 30-30h30c10 0 14 10 30 14 20 4 34 8 34 16z" fill="#4a2e18"/><path d="M380 352h124" stroke="#d8cfb2" stroke-width="4"/>
+      <g transform="translate(250 230) rotate(-8)"><rect width="92" height="54" rx="6" fill="#d8cfb2"/><circle cx="12" cy="27" r="5" fill="#2f3b27"/><text x="26" y="34" font-family="Anton,Impact" font-size="22" fill="#c4312a">GRAIL</text></g>
+    </svg>
+  </div>
+</section>
+
+<section class="band" id="shop">
+  <div class="wrap">
+    <div class="sizes" id="sizes" role="group" aria-label="Saiz"><span>Pilih saiz:</span></div>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2 id="gt">Stok terkini</h2><span class="note">Barang pilihan kami. Stok penuh ada di <a target="_blank" rel="noopener" href="https://www.carousell.com.my/u/shammansor">Carousell kami</a>.</span></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <div class="wrap ab">
+    <div>
+      <h2>Tentang Buntil Bundle</h2>
+      <p>Kedai vintage di Shah Alam, Lembah Klang, yang beroperasi sejak lewat 1980-an. Kami mengumpul barang vintage dan preloved asli — beg kulit, kasut premium, jaket, seluar, denim, aksesori, barang koleksi jarang dan koleksi vintage Ralph Lauren.</p>
+      <p>Bertahun-tahun di rak bundle, kami dikenali kerana pilihan yang teliti dan harga yang berpatutan. Tokoh terkenal seperti Wak Doyok juga pernah membeli-belah di sini.</p>
+    </div>
+    <ol class="how">
+      <li><b>1</b><div><strong>Pilih barang</strong><br>Tapis ikut kategori dan saiz, kemudian tekan “Tambah” atau terus “WhatsApp”.</div></li>
+      <li><b>2</b><div><strong>Hantar pesanan</strong><br>Bakul anda dihantar sebagai satu mesej WhatsApp ke +60 12-386 9505.</div></li>
+      <li><b>3</b><div><strong>Bayar &amp; terima</strong><br>Kami sahkan stok, harga pos dan cara bayaran (termasuk PayPal).</div></li>
+    </ol>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="fg">
+      <div><h3>BUNTIL BUNDLE</h3><p>Vintage &amp; preloved, Shah Alam, Selangor.</p><p>Timeless Threads, Heritage Style.</p></div>
+      <div><h3>Hubungi</h3><p>WhatsApp: <a target="_blank" rel="noopener" href="https://wa.me/60123869505">+60 12-386 9505</a></p><p>E-mel: <a href="mailto:buntil_sting@yahoo.com">buntil_sting@yahoo.com</a></p><p>PayPal: buntil@rocketmail.com</p></div>
+      <div><h3>Pautan</h3><p><a target="_blank" rel="noopener" href="https://sites.google.com/view/buntilsting/home">Laman Google kami</a></p><p><a target="_blank" rel="noopener" href="https://www.carousell.com.my/u/shammansor">Carousell: shammansor</a></p><p><a href="#shop">Kedai</a></p><p><a href="#about">Tentang kami</a></p></div>
+    </div>
+    <div class="copy">© <span id="yr"></span> Buntil Bundle. Semua barang adalah preloved/vintage — keadaan setiap barang disahkan melalui WhatsApp.</div>
+  </div>
+</footer>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Bakul">
+  <div class="dp">
+    <button class="x" id="close">Tutup</button>
+    <h2>Bakul anda</h2>
+    <div id="bl"></div>
+    <div class="tot"><span>Jumlah (anggaran)</span><span id="bt">RM0</span></div>
+    <a class="cta" id="send" target="_blank" rel="noopener" href="#">Hantar pesanan melalui WhatsApp</a>
+    <p class="note">Harga pos akan dimaklumkan selepas pesanan disahkan.</p>
+  </div>
+</div>
+
+<script>
+{
+/* ====== EDIT STOK DI SINI ======
+   cat: jaket | denim | beg | kasut | baju | aksesori | koleksi
+   size: S, M, L, XL, XXL atau "Free"   status: "ada" | "baru" | "sold"
+   img: (pilihan) pautan gambar. Dari Carousell: buka listing, klik kanan gambar > "Copy image address", tampal di sini.
+   link: (pilihan) pautan listing Carousell, cth "https://www.carousell.com.my/p/..." */
+const CAROUSELL="https://www.carousell.com.my/u/shammansor";
+const WA="60123869505";
+/* Stok dibaca terus dari Google Sheet "Senarai Stok Buntil Bundle" (Drive anda).
+   Senarai P di bawah hanya dipakai kalau Sheet belum dikongsi atau kosong. */
+const SHEET_ID="11s-xigETDv30UFjP-WrD5eqRH9LpfnvlpmG5nLc-580";
+let P=[
+ {id:1,name:"Vintage 1997 Live Secret Samadhi North American Tour T-Shirt",cat:"baju",size:"",price:158,status:"baru",cond:"Seperti baru",img:"https://media.karousell.com/media/photos/products/2026/12/23/vintage_1997_live_secret_samad_1798027556_b73a05eb_progressive.jpg",link:"https://www.carousell.com.my/p/vintage-1997-live-secret-samadhi-north-american-tour-t-shirt-1480695777/"},
+ {id:2,name:"Air Jordan 1 Mid SE White University Red Rush Blue",cat:"kasut",size:"UK 11",price:288,status:"baru",cond:"",img:"https://media.karousell.com/media/photos/products/2026/12/23/air_jordan_1_mid_se_white_univ_1798027141_3ec33258_progressive.jpg",link:"https://www.carousell.com.my/p/air-jordan-1-mid-se-white-university-red-rush-blue-1480694804/"},
+ {id:3,name:"Polo Ralph Lauren The Sullivan Slim Camo Jeans",cat:"denim",size:"",price:158,status:"baru",cond:"Seperti baru",img:"https://media.karousell.com/media/photos/products/2026/12/23/polo_ralph_lauren_the_sullivan_1798026967_954814de_progressive.jpg",link:"https://www.carousell.com.my/p/polo-ralph-lauren-the-sullivan-slim-camo-jeans-1480694368/"},
+ {id:4,name:"Vintage 2004 Marvel Wolverine Graphitti Designs T-Shirt",cat:"baju",size:"",price:98,status:"baru",cond:"Sedikit guna",img:"https://media.karousell.com/media/photos/products/2026/12/23/vintage_2004_marvel_wolverine__1798016047_d71f6f53_progressive.jpg",link:"https://www.carousell.com.my/p/vintage-2004-marvel-wolverine-graphitti-designs-t-shirt-1480666419/"},
+ {id:5,name:"Marvel Avengers Graphic T-Shirt Black",cat:"baju",size:"L",price:88,status:"baru",cond:"Sedikit guna",img:"https://media.karousell.com/media/photos/products/2026/12/23/marvel_avengers_graphic_tshirt_1798001950_c7769000_progressive.jpg",link:"https://www.carousell.com.my/p/marvel-avengers-graphic-t-shirt-black-size-large-1480626599/"},
+ {id:6,name:"Graphitti Maroon T-shirt",cat:"baju",size:"",price:68,status:"baru",cond:"Banyak guna",img:"https://media.karousell.com/media/photos/products/2026/12/23/graphitti_maroon_tshirt_1798001440_2aa3c915_progressive.jpg",link:"https://www.carousell.com.my/p/graphitti-maroon-t-shirt-1480625314/"},
+ {id:7,name:"Polo Ralph Lauren Solomon IV High-Top Sneakers",cat:"kasut",size:"UK 9.5",price:288,status:"ada",cond:"",img:"https://media.karousell.com/media/photos/products/2026/12/21/polo_ralph_lauren_solomon_iv_h_1797868411_0b7373b0_progressive.jpg",link:"https://www.carousell.com.my/p/polo-ralph-lauren-solomon-iv-high-top-sneakers-1480401140/"},
+ {id:8,name:"Polo Ralph Lauren Estate Rib Half/Quarter-Zip Sweater",cat:"baju",size:"",price:280,status:"ada",cond:"Baru",img:"https://media.karousell.com/media/photos/products/2026/12/21/polo_ralph_lauren_estate_rib_h_1797867787_8b5b927f_progressive.jpg",link:"https://www.carousell.com.my/p/polo-ralph-lauren-estate-rib-half-quarter-zip-sweater-1480399700/"},
+ {id:9,name:"Polo Ralph Lauren Classic Fit Striped T-Shirt",cat:"baju",size:"",price:150,status:"ada",cond:"Baru",img:"https://media.karousell.com/media/photos/products/2026/12/21/polo_ralph_lauren_classic_fit__1797866822_af95008f_progressive.jpg",link:"https://www.carousell.com.my/p/polo-ralph-lauren-classic-fit-striped-t-shirt-1480397276/"},
+ {id:10,name:"Scorpions Blackout 2004 Vintage Band T-Shirt",cat:"baju",size:"",price:158,status:"ada",cond:"Baru",img:"https://media.karousell.com/media/photos/products/2026/12/21/scorpions_blackout_2004_vintag_1797855564_ee77b7ec_progressive.jpg",link:"https://www.carousell.com.my/p/scorpions-blackout-2004-vintage-band-t-shirt-1480366844/"},
+ {id:11,name:"Vtg 70s Russell Athletic Baseball T-shirt Blue White",cat:"baju",size:"XL",price:58,status:"ada",cond:"Baru",img:"https://media.karousell.com/media/photos/products/2026/12/21/vtg_70s_russell_athletic_baseb_1797854658_7bc85f17_progressive.jpg",link:"https://www.carousell.com.my/p/vtg-70s-russell-athletic-baseball-t-shirt-blue-white-xl-1480364480/"},
+ {id:12,name:"Converse One Star Suede Sneakers Red",cat:"kasut",size:"UK 9",price:48,status:"ada",cond:"",img:"https://media.karousell.com/media/photos/products/2026/12/20/converse_one_star_suede_sneake_1797769975_8e793f89_progressive.jpg",link:"https://www.carousell.com.my/p/converse-one-star-suede-sneakers-red-1480200824/"},
+ {id:13,name:"Vintage WWE RAW Wrestling Graphic T-Shirt",cat:"baju",size:"",price:158,status:"ada",cond:"Baru",img:"https://media.karousell.com/media/photos/products/2026/12/20/vintage_wwe_raw_wrestling_grap_1797768945_b4b3d678_progressive.jpg",link:"https://www.carousell.com.my/p/vintage-wwe-raw-wrestling-graphic-t-shirt-1480197914/"},
+ {id:14,name:"Polo Ralph Lauren Colourblock Hoodie (10-12)",cat:"baju",size:"M",price:68,status:"ada",cond:"Seperti baru",img:"https://media.karousell.com/media/photos/products/2026/12/20/polo_ralph_lauren_colourblock__1797757556_65602b71_progressive.jpg",link:"https://www.carousell.com.my/p/polo-ralph-lauren-colourblock-hoodie-size-m-10-12-1480165881/"},
+ {id:15,name:"The Goonies Truffle Shuffle Graphic T-Shirt",cat:"baju",size:"",price:68,status:"ada",cond:"Sedikit guna",img:"https://media.karousell.com/media/photos/products/2026/12/18/the_goonies_truffle_shuffle_gr_1797569233_dcf8826c_progressive.jpg",link:"https://www.carousell.com.my/p/the-goonies-truffle-shuffle-graphic-t-shirt-1479788374/"},
+ {id:16,name:"Reef Brown Sandals",cat:"kasut",size:"Size 6",price:58,status:"ada",cond:"Baru",img:"https://media.karousell.com/media/photos/products/2026/12/17/reef_brown_sandals_size_6_1797517159_36f6e1ce_progressive.jpg",link:"https://www.carousell.com.my/p/reef-brown-sandals-size-6-1479717523/"},
+ {id:17,name:"Chaco Men's Z/1 Classic Sandals Camo Print",cat:"kasut",size:"UK 6",price:150,status:"ada",cond:"",img:"https://media.karousell.com/media/photos/products/2026/12/17/chaco_mens_z1_classic_sandals__1797516169_a36b4d6e_progressive.jpg",link:"https://www.carousell.com.my/p/chaco-men-s-z-1-classic-sandals-camo-print-size-us-7-1479714964/"},
+ {id:18,name:"Levi's 501 made in USA W36 L32",cat:"denim",size:"W36 L32",price:250,status:"ada",cond:"Banyak guna",img:"https://media.karousell.com/media/photos/products/2026/12/16/levis_501_made_in_usa_w36_l32_1797424503_be2f4a92_progressive.jpg",link:"https://www.carousell.com.my/p/levi-s-501-made-in-usa-w36-l32-1479532644/"},
+ {id:19,name:"Polo Ralph Lauren Multi-Colored Pony Logo Cap",cat:"aksesori",size:"Free",price:158,status:"ada",cond:"Sedikit guna",img:"https://media.karousell.com/media/photos/products/2026/12/16/polo_ralph_lauren_multicolored_1797423287_5cd9b008_progressive.jpg",link:"https://www.carousell.com.my/p/polo-ralph-lauren-multi-colored-pony-logo-cap-1479529173/"},
+ {id:20,name:"Polo Ralph Lauren Classic Fit Striped Button Down Shirt",cat:"baju",size:"",price:150,status:"ada",cond:"Baru",img:"https://media.karousell.com/media/photos/products/2026/7/23/polo_ralph_lauren_classic_fit__1784804775_453bdd87_progressive.jpg",link:"https://www.carousell.com.my/p/polo-ralph-lauren-classic-fit-striped-button-down-shirt-1451435143/"},
+ {id:21,name:"Ralph Lauren",cat:"baju",size:"",price:250,status:"ada",cond:"Seperti baru",img:"https://media.karousell.com/media/photos/products/2026/9/7/ralph_lauren_1788768467_f78e03bd_progressive.jpg",link:"https://www.carousell.com.my/p/ralph-lauren-1460185227/"},
+ {id:22,name:"Polo Ralph Lauren Camo Cap",cat:"aksesori",size:"Free",price:190,status:"ada",cond:"Sedikit guna",img:"https://media.karousell.com/media/photos/products/2026/9/7/polo_ralph_lauren_camo_cap_1788768025_5d44c951_progressive.jpg",link:"https://www.carousell.com.my/p/polo-ralph-lauren-camo-cap-1460183737/"},
+ {id:23,name:"Half Zipper Sweater Long Sleeve Pull Over",cat:"baju",size:"",price:100,status:"ada",cond:"Seperti baru",img:"https://media.karousell.com/media/photos/products/2025/6/11/half_zipper_sweatershirt_long__1749654041_ff852964_progressive.jpg",link:"https://www.carousell.com.my/p/half-zipper-sweater-shirt-long-sleeve-pull-over-1374289458/"},
+ {id:24,name:"Kasut Adidas Superstar",cat:"kasut",size:"UK 9",price:88,status:"ada",cond:"",img:"https://media.karousell.com/media/photos/products/2023/9/5/kasut_adidas_superstar_shoe_1693910314_37c3fcb8_progressive.jpg",link:"https://www.carousell.com.my/p/kasut-adidas-superstar-shoe-1253083681/"},
+ {id:25,name:"Trucker Cap USA",cat:"aksesori",size:"Free",price:350,status:"ada",cond:"Baru",img:"https://media.karousell.com/media/photos/products/2023/8/23/trucker_cap_usa_1692786825_cc90acd4_progressive.jpg",link:"https://www.carousell.com.my/p/trucker-cap-usa-1250670585/"},
+ {id:26,name:"Ralph Lauren Bucket Hat",cat:"aksesori",size:"Free",price:150,status:"ada",cond:"Baru",img:"https://media.karousell.com/media/photos/products/2023/8/23/ralph_lauren_bucket_hat_1692786713_0dbd01a0_progressive.jpg",link:"https://www.carousell.com.my/p/ralph-lauren-bucket-hat-1250670257/"},
+ {id:27,name:"Kasut Nike React",cat:"kasut",size:"UK 8.5",price:90,status:"ada",cond:"",img:"https://media.karousell.com/media/photos/products/2023/8/10/kasut_nike_react_shoe_1691651300_c423c679_progressive.jpg",link:"https://www.carousell.com.my/p/kasut-nike-react-shoe-1248164112/"},
+ {id:28,name:"Polo Ralph Lauren Bucket Hat",cat:"aksesori",size:"Free",price:200,status:"ada",cond:"Baru",img:"https://media.karousell.com/media/photos/products/2023/8/3/polo_ralph_lauren_bucket_hatca_1691056941_c6f3c26e_progressive.jpg",link:"https://www.carousell.com.my/p/polo-ralph-lauren-bucket-hat-cap-1246851921/"},
+ {id:29,name:"Kasut Adidas Nizza",cat:"kasut",size:"UK 8",price:90,status:"ada",cond:"",img:"https://media.karousell.com/media/photos/products/2023/7/23/kasut_adidas_nizza_1690114265_7fcd1875_progressive.jpg",link:"https://www.carousell.com.my/p/kasut-adidas-nizza-1244781424/"},
+ {id:30,name:"Polo Ralph Lauren Cap",cat:"aksesori",size:"Free",price:50,status:"ada",cond:"Seperti baru",img:"https://media.karousell.com/media/photos/products/2023/7/21/polo_ralph_lauren_cap_hat_1689902421_57b9f7f8_progressive.jpg",link:"https://www.carousell.com.my/p/polo-ralph-lauren-cap-hat-1244282379/"},
+ {id:31,name:"Vintage Band Megadeth T-Shirt",cat:"baju",size:"",price:250,status:"ada",cond:"Terpakai",img:"https://media.karousell.com/media/photos/products/2021/7/11/vintage_band_megadeath_t_shirt_1625993132_0a7936da_progressive.jpg",link:"https://www.carousell.com.my/p/vintage-band-megadeath-t-shirt-1100041552/"},
+ {id:32,name:"Vintage Bob Marley Reggae T-Shirt",cat:"baju",size:"",price:150,status:"ada",cond:"Terpakai",img:"https://media.karousell.com/media/photos/products/2021/7/11/vintage_bob_marley_reaggae_t_s_1625990684_85edd837_progressive.jpg",link:"https://www.carousell.com.my/p/vintage-bob-marley-reaggae-t-shirt-1100030427/"},
+ {id:33,name:"Vintage Hawaii California T-Shirt",cat:"baju",size:"",price:120,status:"ada",cond:"Seperti baru",img:"https://media.karousell.com/media/photos/products/2021/7/11/vintage_hawaii_california_t_sh_1625990154_fc10ac83_progressive.jpg",link:"https://www.carousell.com.my/p/vintage-hawaii-california-t-shirt-1100027876/"},
+ {id:34,name:"Marvel Spider-Man T-Shirt",cat:"baju",size:"",price:150,status:"ada",cond:"Baru",img:"https://media.karousell.com/media/photos/products/2021/7/10/marvel_spider_man_t_shirt_1625928669_33609962_progressive.jpg",link:"https://www.carousell.com.my/p/marvel-spider-man-t-shirt-1099891146/"},
+ {id:35,name:"Vintage Dolphin Full Print T-Shirt",cat:"baju",size:"",price:200,status:"ada",cond:"Terpakai",img:"https://media.karousell.com/media/photos/products/2021/7/10/vintage_dolphin_full_print_t_s_1625905439_7dff610e_progressive.jpg",link:"https://www.carousell.com.my/p/vintage-dolphin-full-print-t-shirt-1099807668/"},
+ {id:36,name:"Vintage Justice League America",cat:"koleksi",size:"",price:100,status:"ada",cond:"Terpakai",img:"https://media.karousell.com/media/photos/products/2021/6/30/vintage_justice_league_america_1625045790_58e475a4_progressive.jpg",link:"https://www.carousell.com.my/p/vintage-justice-league-america-1097683787/"},
+ {id:37,name:"Vintage Mickey Disney T-Shirt",cat:"baju",size:"",price:210,status:"ada",cond:"Terpakai",img:"https://media.karousell.com/media/photos/products/2021/6/28/vintage_mickey_disney_t_shirt_1624874294_0b32b099_progressive.jpg",link:"https://www.carousell.com.my/p/vintage-mickey-disney-t-shirt-1097250348/"},
+ {id:38,name:"NOS Sting Tour 2010 T-Shirt Band",cat:"baju",size:"",price:88,status:"ada",cond:"Baru",img:"https://media.karousell.com/media/photos/products/2020/11/10/nos_sting_tour_2010_t_shirt_1604979267_6a79a7a1_progressive.jpg",link:"https://www.carousell.com.my/p/nos-sting-tour-2010-t-shirt-band-1048059403/"}
+];
+const C={semua:["Semua",""],jaket:["Jaket","#7a5530"],denim:["Denim & Seluar","#3c5a8a"],baju:["Baju & Kemeja","#c4312a"],beg:["Beg Kulit","#9a5a2b"],kasut:["Kasut","#4a2e18"],aksesori:["Aksesori","#2f3b27"],koleksi:["Koleksi Jarang","#b08a2e"]};
+const ICON={
+ jaket:'<path d="M14 8h36l10 14-6 4v30H10V26l-6-4z"/>',
+ denim:'<path d="M18 6h28l2 22-4 30H36l-4-26-4 26H20l-4-30z"/>',
+ baju:'<path d="M20 8l12 6 12-6 14 10-6 8-6-3v31H18V23l-6 3-6-8z"/>',
+ beg:'<path d="M22 22q10-16 20 0" fill="none" stroke-width="5"/><rect x="10" y="22" width="44" height="32" rx="5"/>',
+ kasut:'<path d="M6 46c0-10 4-16 14-16h12c6 0 8 6 18 8 8 2 10 6 10 10z"/>',
+ aksesori:'<path d="M8 40q24-28 48 0z"/><rect x="6" y="40" width="52" height="6" rx="3"/>',
+ koleksi:'<path d="M32 6l7 16 17 2-13 11 4 17-15-9-15 9 4-17L8 24l17-2z"/>'};
+const svg=(c,col)=>`<svg viewBox="0 0 64 64" fill="${col}" stroke="${col}" aria-hidden="true">${ICON[c]||ICON.koleksi}</svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const rm=n=>"RM"+Number(n).toLocaleString("ms-MY");
+let cat="semua",size="Semua",q="",bag=[];
+try{bag=JSON.parse(localStorage.getItem("bb-bag")||"[]")}catch(e){}
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem("bb-bag",JSON.stringify(bag))}catch(e){}};
+const waLink=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+
+function renderNav(){
+ $("nav").innerHTML=Object.entries(C).map(([k,v])=>`<button data-c="${k}" aria-pressed="${k===cat}">${v[0]}</button>`).join("");
+ $("cats").innerHTML=Object.entries(C).filter(([k])=>k!=="semua").map(([k,v])=>{
+  const n=P.filter(p=>p.cat===k&&p.status!=="sold").length;
+  return `<button class="cat" data-c="${k}">${svg(k,v[1])}<span><b>${v[0]}</b><small>${n} barang</small></span></button>`}).join("");
+ $("sizes").innerHTML='<span>Pilih saiz:</span>'+["Semua","S","M","L","XL","XXL","Free"].map(s=>`<button class="chip" data-s="${s}" aria-pressed="${s===size}">${s==="Free"?"Free size":s}</button>`).join("");
+}
+function renderGrid(){
+ const t=q.toLowerCase();
+ const list=P.filter(p=>(cat==="semua"||p.cat===cat)&&(size==="Semua"||p.size===size)&&(!t||p.name.toLowerCase().includes(t)));
+ $("gt").textContent=cat==="semua"?"Stok terkini":C[cat][0];
+ $("grid").innerHTML=list.length?list.map(p=>{
+  const inBag=bag.includes(p.id),sold=p.status==="sold";
+  const tag=sold?'<span class="tg sold">Sold</span>':p.status==="baru"?'<span class="tg">Baru masuk</span>':"";
+  const pic=p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer">`:svg(p.cat,C[p.cat]?C[p.cat][1]:"#2f3b27");
+  return `<article class="p${sold?" out":""}"><div class="ph">${pic}${tag}</div><div class="pb"><h3>${esc(p.name)}</h3><span class="meta">${esc(C[p.cat]?C[p.cat][0]:p.cat)}${p.size?` · Saiz ${esc(p.size)}`:""}</span>${p.ukur?`<span class="meta uk">${esc(p.ukur)}</span>`:""}${p.cond?`<span class="meta uk">Keadaan: ${esc(p.cond)}</span>`:""}<span class="price">${p.price?rm(p.price):(p.link?"Harga di Carousell":"Tanya harga")}</span>
+  <div class="pa"><button class="add" data-a="${p.id}" aria-pressed="${inBag}">${inBag?"Dalam bakul":"Tambah"}</button><a class="wa" target="_blank" rel="noopener" href="${waLink(`Salam, saya berminat dengan: ${p.name} ${p.size?`(Saiz ${p.size})`:""}${p.price?" - "+rm(p.price):""}${p.link?" "+p.link:""}. Masih ada?`)}">WhatsApp</a>${p.link?`<a class="wa cr" target="_blank" rel="noopener" href="${esc(p.link)}">Carousell</a>`:""}</div></div></article>`}).join("")
+  :'<div class="empty">Tiada barang untuk pilihan ini. Cuba saiz atau kategori lain — atau WhatsApp kami untuk tanya stok.</div>';
+}
+function renderBag(){
+ $("bc").textContent=bag.length;
+ const items=bag.map(id=>P.find(p=>p.id===id)).filter(Boolean);
+ $("bl").innerHTML=items.length?items.map(p=>`<div class="bi"><span>${esc(p.name)}<br><small class="note">${p.size?`Saiz ${esc(p.size)} · `:""}${rm(p.price)}</small></span><button data-r="${p.id}">Buang</button></div>`).join(""):'<p class="note">Bakul masih kosong.</p>';
+ const tot=items.reduce((a,p)=>a+p.price,0);
+ $("bt").textContent=rm(tot);
+ const msg="Salam Buntil Bundle, saya nak order:\n"+items.map((p,i)=>`${i+1}. ${p.name}${p.size?` (Saiz ${p.size})`:""} - ${rm(p.price)}`).join("\n")+`\nJumlah: ${rm(tot)}`;
+ $("send").href=items.length?waLink(msg):waLink("Salam Buntil Bundle, saya nak tanya stok.");
+}
+const all=()=>{renderNav();renderGrid();renderBag()};
+const driveImg=u=>{u=String(u||"").trim().split(/[\s,]+/)[0]||"";const m=u.match(/\/d\/([\w-]{20,})/)||u.match(/[?&]id=([\w-]{20,})/);return m?`https://lh3.googleusercontent.com/d/${m[1]}=w800`:u};
+const BASE=P.slice();
+const slugName=u=>{const m=String(u).match(/\/p\/([^/?#]+)/);if(!m)return "Barang di Carousell";const t=decodeURIComponent(m[1]).replace(/-\d{6,}$/,"").replace(/-/g," ").trim();return t?t.charAt(0).toUpperCase()+t.slice(1):"Barang di Carousell"};
+window.bbSheet=res=>{try{
+ const t=res.table,h=t.cols.map(c=>String(c.label||"").trim().toLowerCase());
+ const val=(r,k)=>{const i=h.indexOf(k);const c=i<0?null:r.c[i];return c?(c.v!=null?c.v:c.f):""};
+ const rows=t.rows.map((r,i)=>{const link=String(val(r,"carousell")||"").trim();let nama=String(val(r,"nama")||"").trim();if(/\(contoh/i.test(nama))return null;if(!nama&&link)nama=slugName(link);if(!nama)return null;
+  const sz=String(val(r,"saiz")||"").trim(),k=String(val(r,"kategori")||"koleksi").trim().toLowerCase();
+  const lk=val(r,"lebar_ketiak_inci"),pj=val(r,"panjang_inci"),lain=String(val(r,"ukuran_lain")||"").trim();
+  const uk=[lk!==""&&lk!=null?`Ketiak ${lk}"`:"",pj!==""&&pj!=null?`Panjang ${pj}"`:"",lain].filter(Boolean).join(" · ");
+  return {id:1000+i,name:nama,cat:C[k]?k:"koleksi",size:/^free/i.test(sz)?"Free":sz.toUpperCase(),price:parseFloat(String(val(r,"harga")).replace(/[^\d.]/g,""))||0,
+   status:String(val(r,"status")||"ada").trim().toLowerCase(),img:driveImg(val(r,"gambar")),link,ukur:uk,cond:String(val(r,"keadaan")||"").trim()}}).filter(Boolean);
+ if(rows.length){P=BASE.concat(rows);bag=bag.filter(id=>P.some(p=>p.id===id));document.querySelectorAll(".head .note").forEach(n=>n.innerHTML=`Stok dikemas kini dari senarai kami. Lebih banyak barang di <a target="_blank" rel="noopener" href="${CAROUSELL}">Carousell kami</a>.`);all()}
+}catch(e){}};
+if(SHEET_ID){const sc=document.createElement("script");sc.src=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=responseHandler:bbSheet&headers=1`;document.body.appendChild(sc)}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-c],[data-s],[data-a],[data-r]");if(!b)return;
+ if(b.dataset.c){cat=b.dataset.c;all();if(b.classList.contains("cat"))$("grid").scrollIntoView({behavior:"smooth"})}
+ else if(b.dataset.s){size=b.dataset.s;all()}
+ else if(b.dataset.a){const id=+b.dataset.a;bag=bag.includes(id)?bag.filter(x=>x!==id):[...bag,id];save();all()}
+ else if(b.dataset.r){bag=bag.filter(x=>x!==+b.dataset.r);save();all()}
+});
+$("q").addEventListener("input",e=>{q=e.target.value;renderGrid()});
+$("bagBtn").addEventListener("click",()=>$("drawer").classList.add("on"));
+$("close").addEventListener("click",()=>$("drawer").classList.remove("on"));
+$("drawer").addEventListener("click",e=>{if(e.target.id==="drawer")$("drawer").classList.remove("on")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("drawer").classList.remove("on")});
+$("yr").textContent=new Date().getFullYear();
+all();
+}
+</script>
+</body>
+</html>
